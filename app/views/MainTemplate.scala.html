@@ -43,7 +43,8 @@
 @additionalHead = {
     @if(timeoutEnabled) {
         @hmrcTimeoutDialogHelper(
-            signOutUrl = SessionTimeoutController.timeout.url,
+            signOutUrl = controllers.routes.LogoutController.logout().url,
+            timeoutUrl = Some(controllers.routes.SessionTimeoutController.timeout.url),
             keepAliveUrl = Some(SessionTimeoutController.keepAlive.url),
             timeout = Some(appConfig.timeoutLength),
             countdown = Some(appConfig.countdownLength),
